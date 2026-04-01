@@ -1,8 +1,9 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Mic, Users, Search, Menu, X, User, LogOut, HelpCircle, Mail, Sun, Moon } from 'lucide-react';
-import { useTheme } from '../ThemeContext'; // Ensure this is imported!
+// Notice UserPlus is added here!
+import { Mic, Users, Search, Menu, X, User, UserPlus, LogOut, HelpCircle, Mail, Sun, Moon } from 'lucide-react';
+import { useTheme } from '../ThemeContext'; 
 
 export default function Home() {
   const navigate = useNavigate();
@@ -16,7 +17,6 @@ export default function Home() {
   ];
 
   return (
-    // Light: Soft Lavender/Indigo | Dark: Deep Midnight
     <div className="min-h-screen w-screen bg-[#F3F4F6] dark:bg-[#0B0F19] transition-colors duration-500 flex flex-col p-6 md:p-10 relative overflow-hidden">
       
       {/* Background Orbs */}
@@ -26,8 +26,9 @@ export default function Home() {
       {/* --- SIDE MENU OVERLAY --- */}
       <AnimatePresence>
         {isMenuOpen && (
-          <div className="fixed inset-0 z-50 flex">
+          <div key="menu-overlay" className="fixed inset-0 z-50 flex">
             <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={() => setIsMenuOpen(false)} className="absolute inset-0 bg-slate-900/40 dark:bg-black/60 backdrop-blur-sm" />
+            
             <motion.div initial={{ x: '-100%' }} animate={{ x: 0 }} exit={{ x: '-100%' }} transition={{ type: 'spring', stiffness: 300, damping: 30 }} className="relative w-80 h-full bg-white dark:bg-[#0B0F19] border-r border-slate-200 dark:border-white/10 p-8 flex flex-col shadow-2xl">
               <div className="flex justify-between items-center mb-12">
                 <h2 className="text-2xl font-bold text-slate-800 dark:text-white">Menu</h2>
@@ -36,6 +37,7 @@ export default function Home() {
               <nav className="flex-1 flex flex-col gap-4">
                 {[
                   { name: 'My Profile', icon: <User size={20} />, path: '/my-settings' },
+                  { name: 'Invite Friends', icon: <UserPlus size={20} />, path: '/invite' }, // FIXED
                   { name: 'Help & Support', icon: <HelpCircle size={20} />, path: '/help' },
                   { name: 'Contact Us', icon: <Mail size={20} />, path: '/contact' }
                 ].map((link, i) => (
@@ -53,7 +55,7 @@ export default function Home() {
         )}
       </AnimatePresence>
 
-      {/* --- HEADER (Fixed with w-full) --- */}
+      {/* --- HEADER --- */}
       <header className="relative w-full flex items-center justify-between mb-10 z-20">
         <div className="flex items-center">
           <motion.button whileHover={{ scale: 1.1 }} whileTap={{ scale: 0.9 }} onClick={() => setIsMenuOpen(true)} className="p-3 mr-6 text-slate-800 dark:text-white bg-white/60 dark:bg-white/5 hover:bg-white/90 dark:hover:bg-white/10 rounded-full backdrop-blur-md shadow-sm border border-slate-200 dark:border-white/10">
@@ -65,13 +67,7 @@ export default function Home() {
           </div>
         </div>
 
-        {/* Theme Toggle Button */}
-        <motion.button 
-          whileHover={{ scale: 1.1, rotate: 15 }} 
-          whileTap={{ scale: 0.9 }} 
-          onClick={toggleTheme} 
-          className="p-3 rounded-full backdrop-blur-md border shadow-lg bg-white/80 border-slate-200 text-indigo-500 dark:bg-white/10 dark:border-white/10 dark:text-pink-300"
-        >
+        <motion.button whileHover={{ scale: 1.1, rotate: 15 }} whileTap={{ scale: 0.9 }} onClick={toggleTheme} className="p-3 rounded-full backdrop-blur-md border shadow-lg bg-white/80 border-slate-200 text-indigo-500 dark:bg-white/10 dark:border-white/10 dark:text-pink-300">
           <AnimatePresence mode="wait" initial={false}>
             <motion.div key={isDarkMode ? 'dark' : 'light'} initial={{ y: -20, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: 20, opacity: 0 }} transition={{ duration: 0.2 }}>
               {isDarkMode ? <Moon size={24} fill="currentColor" /> : <Sun size={24} fill="currentColor" />}
